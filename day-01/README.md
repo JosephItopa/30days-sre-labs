@@ -1,51 +1,66 @@
-# Day 01 - [Absolute vs Relative Path in Linux]
+# Day 01 - Troubleshooting ImagePullBackOff, ErrImagePull
 
 ---
 
 ## Objective
 
-What was the goal for today?
-
-- To learn absolute and relative path
+- To learn how to troubleshoot ImagePullBackOff or ErrorImagePull errors in a kubernetes cluster.
 
 ---
 
 ## What I Learned
 
-- When you type a path starting with a slash (/), then the root of the file tree is assumed. 
-- If you don't start your path with a slash, then the current directory is the assumed starting point.
-- In case your current directory is the root directory /, then both cd /home and cd home will get you in the /home directory.
+- This error is caused by misspelled image name, non-existence tag, registry outage, missing registry credentials.
 
 ---
 
 ## What I Built / Practiced
 
-- I practised the following commands: pwd, cd;
+- I practised three ways to troubleshoot this error: 
+- - 1) check pod status: kubectl get pod
+- - 2) Inspect event: kubectl describe pod <pod-name>
+- - 3) Verify Configured Image: kubectl get deployment broken-app -o yaml
 
 ---
 
 ## Challenges Faced
 
-- None
+- To edit the deployment using VIM was challenging. So I switched over to NANO: export KUBE_EDITOR="nano"
 
 ---
 
 ## Key Takeaways
-- 'cd' to change directory.
-- 'cd -' to go to the previous directory.
-- 'cd ..' to go to the parent directory.
-- 'cd .' to remain in the current directory.
-- 'pwd' to print working directory.
+- To handle this errors, I was able to get, and describe pods; and edit the deployment.
+- 
 
 ---
 
 ## Resources
 
-- Linux Fundamentals by Paul Cobbaut.
+- Google
 
 ---
 
 ## Output
 
 (Include links, screenshots, code snippets, or results)
+
+---
+
+Image Pull Back Off: non-existence tag
+
+![alt text](image-3.png)
+
+Error Image Pull: misspelled image name
+
 ![alt text](image.png)
+
+---
+
+Result for Image Pull Back Off
+
+![alt text](image-1.png)
+
+Result for Error Image Pull
+
+![alt text](image-2.png)
