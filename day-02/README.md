@@ -8,7 +8,7 @@
 
 ### What I Learned
 
-- I learn to explore directories, print files and file sizes in directories.
+- I learnt that 'exit 1' can be fix by editing the deployment and changing to 'sleep 3600'.
 
 ---
 
@@ -28,10 +28,8 @@
 
 ### Key Takeaways
 
-- Explored by navigating to the following folders: home, etc, var, tmp.
-- 'ls -la' list hidden files.
-- 'ls -l -h' to show files and file sizes.
-
+- Inside the deployment: Last State: Terminated, Reason: Error, Exit Code: 1;
+- To handle this, we either change 'exit code:1' to 'sleep 3600' or check the application itself.
 
 ---
 
@@ -44,3 +42,17 @@
 ### Output
 
 (Include links, screenshots, code snippets, or results)
+
+![alt text](image.png)
+
+---
+
+![alt text](image-1.png)
+
+---
+
+![alt text](image-2.png)
+
+---
+
+![alt text](image-3.png)
